@@ -22,8 +22,8 @@ public_folder: "/images"
 
 # Shown as the "go to site" link inside the dashboard. Set this to your live
 # URL after the first Netlify deploy.
-site_url: https://example.netlify.app
-display_url: https://example.netlify.app
+site_url: https://dakshinpurdue.netlify.app
+display_url: https://dakshinpurdue.netlify.app
 
 collections:
   # ───────────────────────── Site Info ─────────────────────────
@@ -32,7 +32,7 @@ collections:
     description: "Headline, hero photo and the announcement banner."
     delete: false
     editor:
-      preview: true
+      preview: false
     files:
       - name: homepage
         label: "Homepage & Announcement"
@@ -73,7 +73,7 @@ collections:
     description: "Add, remove, reorder and edit dishes."
     delete: false
     editor:
-      preview: true
+      preview: false
     files:
       - name: dishes
         label: "Menu"
@@ -117,7 +117,7 @@ collections:
     description: "Address, phone, opening hours, social links and the storefront photo."
     delete: false
     editor:
-      preview: true
+      preview: false
     files:
       - name: details
         label: "Contact & Hours"
@@ -158,7 +158,7 @@ collections:
     description: "The guest quotes in the 'Word on campus' section."
     delete: false
     editor:
-      preview: true
+      preview: false
     files:
       - name: list
         label: "Reviews"

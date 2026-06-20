@@ -11,12 +11,12 @@
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <!-- Decap CMS (free, open-source, git-based) -->
     <script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
-    <script>
-      // Brand the editorial preview pane so the owner sees DAKSHIN's look,
-      // not raw form fields.
-      if (window.CMS) {
-        window.CMS.registerPreviewStyle("/admin/preview.css");
-      }
-    </script>
+    <!--
+      No in-CMS preview pane. Each collection sets editor.preview: false, so the
+      owner sees a clean edit form, not a separately-maintained mock that drifts
+      from the real site. Fidelity comes from Netlify deploy previews: saving a
+      draft opens a pull request, Netlify builds it, and the owner reviews the
+      change on a real preview URL before publishing.
+    -->
   </body>
 </html>

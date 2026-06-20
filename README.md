@@ -41,8 +41,21 @@ address, social links, the storefront photo, and reviews.
 **What's locked (no field exists, so it can't break):** brand colors, fonts,
 layout, the wordmark, the "Why DAKSHIN" copy, and navigation.
 
-Publishing uses **draft → publish** (editorial workflow): edits become drafts and
-only go live when the owner clicks Publish.
+**How reviewing an edit works (editorial workflow):**
+
+1. The owner edits a field and clicks **Save** — this creates a draft, not a live
+   change. The draft opens a pull request in the repo.
+2. Netlify builds that pull request into a **deploy preview**: a real, full copy
+   of the site at its own URL, with the edit applied. The preview link shows up
+   on the draft.
+3. The owner opens that link and sees the change on the actual site — real fonts,
+   layout and colors — not an approximation.
+4. When it looks right, they click **Publish**. The change merges, Netlify
+   rebuilds, and it goes live.
+
+There is **no preview pane inside the dashboard** on purpose: the edit screen is a
+clean form, and the true-to-life preview is the Netlify deploy preview above. That
+avoids maintaining a second, drift-prone copy of the site's look inside the CMS.
 
 ### One-time setup (you, once)
 
@@ -53,9 +66,13 @@ only go live when the owner clicks Publish.
 4. Under **Identity → Registration**, set to **Invite only**.
 5. Under **Identity → Services → Git Gateway**, click **Enable Git Gateway**
    (this is what lets the dashboard commit; no tokens go in the repo).
-6. **Invite the owner**: Identity → Invite users → their email. They get a link,
+6. **Enable deploy previews for pull requests**: Site configuration → Build &
+   deploy → Deploy Previews → make sure previews are built for pull requests
+   (this is the default for a connected repo). This is what turns a saved draft
+   into a real preview URL the owner reviews before publishing.
+7. **Invite the owner**: Identity → Invite users → their email. They get a link,
    set a password, and land in the dashboard.
-7. Edit `public/admin/config.yml` and set `site_url` / `display_url` to your
+8. Edit `public/admin/config.yml` and set `site_url` / `display_url` to your
    live Netlify URL.
 
 After that, the owner just visits `yoursite/admin`, signs in, edits, and
