@@ -1,0 +1,22 @@
+/* Brand styling for the Decap editorial preview pane.
+   Keeps drafts looking like DAKSHIN instead of raw form fields. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;600&display=swap");
+
+body {
+  background: #1c0f0c;
+  color: #f6ecdc;
+  font-family: "Inter", system-ui, sans-serif;
+  padding: 28px;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f6ecdc;
+}
+
+a { color: #e8a31b; }
+
+strong { color: #e8a31b; }

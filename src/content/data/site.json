@@ -1,0 +1,20 @@
+{
+  "tagline": "South Indian, the way it's meant to be",
+  "hero": {
+    "kicker": "Authentic South Indian · Near Purdue",
+    "headlineTop": "Big flavor,",
+    "headlineAccent": "shared family-style",
+    "sub": "Bold curries, crispy chaat and halal classics, served hot at the counter on River Road. Come hungry, bring friends.",
+    "secondaryCtaLabel": "See the menu",
+    "image": "/images/butter-chicken.jpg",
+    "imageAlt": "DAKSHIN's butter chicken, rich and creamy with fresh cilantro",
+    "rating": "4.0",
+    "ratingLabel": "Loved near campus"
+  },
+  "announcement": {
+    "enabled": false,
+    "text": "Closed Mondays. See you the rest of the week!",
+    "linkLabel": "",
+    "linkUrl": ""
+  }
+}

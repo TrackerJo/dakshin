@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>DAKSHIN · Content Dashboard</title>
+  </head>
+  <body>
+    <!-- Owner sign-in (email / password via Netlify Identity) -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <!-- Decap CMS (free, open-source, git-based) -->
+    <script src="https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js"></script>
+    <script>
+      // Brand the editorial preview pane so the owner sees DAKSHIN's look,
+      // not raw form fields.
+      if (window.CMS) {
+        window.CMS.registerPreviewStyle("/admin/preview.css");
+      }
+    </script>
+  </body>
+</html>

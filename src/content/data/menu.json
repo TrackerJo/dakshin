@@ -1,0 +1,87 @@
+{
+  "note": "A taste of the menu, straight from the kitchen. Come in to see the full board.",
+  "items": [
+    {
+      "name": "Butter Chicken",
+      "desc": "Tender chicken in a rich, creamy tomato gravy, finished with fresh cilantro. The one everyone orders.",
+      "price": "$13",
+      "tags": [
+        "halal",
+        "signature"
+      ],
+      "spice": 2,
+      "image": "/images/butter-chicken.jpg"
+    },
+    {
+      "name": "Chana Chaat",
+      "desc": "Chickpeas piled with onion, tomato, fresh herbs, crunchy sev and tangy chutneys. Bright and addictive.",
+      "price": "$8",
+      "tags": [
+        "veg",
+        "signature"
+      ],
+      "spice": 2,
+      "image": "/images/chana-chaat.jpg"
+    },
+    {
+      "name": "Chili Chicken",
+      "desc": "Crispy chicken tossed in a glossy Indo-Chinese chili sauce with peppers and scallion. Bold and saucy.",
+      "price": "$12",
+      "tags": [
+        "halal"
+      ],
+      "spice": 3,
+      "image": "/images/chili-chicken.jpg"
+    },
+    {
+      "name": "Chicken Curry",
+      "desc": "Home-style chicken curry with onions and peppers, served with a generous scoop of basmati rice.",
+      "price": "$12",
+      "tags": [
+        "halal"
+      ],
+      "spice": 2,
+      "image": "/images/chicken-curry.jpg"
+    },
+    {
+      "name": "Veg Fried Rice",
+      "desc": "Basmati wok-tossed with vegetables and egg, scattered with spring onion. Light, savory, comforting.",
+      "price": "$10",
+      "tags": [
+        "veg"
+      ],
+      "spice": 1,
+      "image": "/images/veg-fried-rice.jpg"
+    },
+    {
+      "name": "Mysore Bonda",
+      "desc": "Golden, fluffy lentil fritters fried to order, with coconut and tomato chutney for dipping.",
+      "price": "$6",
+      "tags": [
+        "veg"
+      ],
+      "spice": 1,
+      "image": "/images/mysore-bonda.jpg"
+    },
+    {
+      "name": "Vada Pav",
+      "desc": "Mumbai's favorite: a spiced potato fritter in a soft toasted bun with chutney and onion.",
+      "price": "$6",
+      "tags": [
+        "veg"
+      ],
+      "spice": 2,
+      "image": "/images/vada-pav.jpg"
+    },
+    {
+      "name": "Sev Puri",
+      "desc": "A crispy puri loaded with chutneys, onion and sev. One perfect, messy two-bite snack.",
+      "price": "$7",
+      "tags": [
+        "veg"
+      ],
+      "spice": 1,
+      "image": "/images/sev-puri.jpg"
+    }
+  ]
+}

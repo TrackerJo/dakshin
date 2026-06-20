@@ -1,0 +1,174 @@
+# DAKSHIN content dashboard (Decap CMS)
+# Edits made here are saved as commits to this site's git repo. When a change
+# is published, the deploy pipeline rebuilds the site and the change goes live.
+#
+# Anything NOT listed here cannot be changed from the dashboard. That is on
+# purpose: brand colors, fonts, layout and the wordmark stay locked so the
+# design cannot be broken by accident.
+
+backend:
+  name: git-gateway
+  branch: main
+
+# Lets you test the dashboard locally with `npx decap-server` (see README).
+local_backend: true
+
+# Draft -> review -> publish. Nothing goes live until the owner clicks Publish.
+publish_mode: editorial_workflow
+
+# Photos uploaded in the dashboard land in the site's image folder.
+media_folder: "public/images"
+public_folder: "/images"
+
+# Shown as the "go to site" link inside the dashboard. Set this to your live
+# URL after the first Netlify deploy.
+site_url: https://example.netlify.app
+display_url: https://example.netlify.app
+
+collections:
+  # ───────────────────────── Site Info ─────────────────────────
+  - name: site
+    label: "Site Info"
+    description: "Headline, hero photo and the announcement banner."
+    delete: false
+    editor:
+      preview: true
+    files:
+      - name: homepage
+        label: "Homepage & Announcement"
+        file: "src/content/data/site.json"
+        fields:
+          - label: "Restaurant tagline"
+            name: "tagline"
+            widget: "string"
+            hint: "One short line about the restaurant. Used for search and sharing."
+
+          - label: "Hero (top of the page)"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Small label above the headline", name: "kicker", widget: "string", hint: "Example: Authentic South Indian · Near Purdue" }
+              - { label: "Headline, line 1", name: "headlineTop", widget: "string" }
+              - { label: "Headline, line 2 (the colored words)", name: "headlineAccent", widget: "string" }
+              - { label: "Short intro under the headline", name: "sub", widget: "text" }
+              - { label: "Second button text", name: "secondaryCtaLabel", widget: "string", default: "See the menu" }
+              - { label: "Hero photo", name: "image", widget: "image", choose_url: false, hint: "Your best, most appetizing dish. Wide, well-lit shots work best." }
+              - { label: "Hero photo description (for accessibility)", name: "imageAlt", widget: "string" }
+              - { label: "Rating number", name: "rating", widget: "string", pattern: ['^[0-9]\.[0-9]$', "Use a number like 4.0"], hint: "Match your current Google rating." }
+              - { label: "Rating caption", name: "ratingLabel", widget: "string", default: "Loved near campus" }
+
+          - label: "Announcement banner"
+            name: "announcement"
+            widget: "object"
+            hint: "A slim bar at the very top of the site. Use it for closures, holidays or specials."
+            fields:
+              - { label: "Show the banner?", name: "enabled", widget: "boolean", default: false }
+              - { label: "Banner message", name: "text", widget: "string", required: false }
+              - { label: "Link text (optional)", name: "linkLabel", widget: "string", required: false, hint: "Leave blank for no link." }
+              - { label: "Link address (optional)", name: "linkUrl", widget: "string", required: false }
+
+  # ───────────────────────── Menu ─────────────────────────
+  - name: menu
+    label: "Menu"
+    description: "Add, remove, reorder and edit dishes."
+    delete: false
+    editor:
+      preview: true
+    files:
+      - name: dishes
+        label: "Menu"
+        file: "src/content/data/menu.json"
+        fields:
+          - label: "Note under the menu"
+            name: "note"
+            widget: "text"
+            required: false
+          - label: "Dishes"
+            name: "items"
+            label_singular: "Dish"
+            widget: "list"
+            summary: "{{fields.name}} ({{fields.price}})"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Price", name: "price", widget: "string", hint: "Example: $12" }
+              - label: "Tags"
+                name: "tags"
+                widget: "select"
+                multiple: true
+                required: false
+                options:
+                  - { label: "Halal", value: "halal" }
+                  - { label: "Vegetarian", value: "veg" }
+                  - { label: "Signature (highlighted)", value: "signature" }
+              - label: "Spice level"
+                name: "spice"
+                widget: "number"
+                value_type: "int"
+                default: 1
+                min: 0
+                max: 3
+                hint: "0 = no heat, 1 = mild, 2 = medium, 3 = hot."
+              - { label: "Photo", name: "image", widget: "image", choose_url: false, required: false }
+
+  # ───────────────────── Contact & Hours ─────────────────────
+  - name: contact
+    label: "Contact & Hours"
+    description: "Address, phone, opening hours, social links and the storefront photo."
+    delete: false
+    editor:
+      preview: true
+    files:
+      - name: details
+        label: "Contact & Hours"
+        file: "src/content/data/contact.json"
+        fields:
+          - { label: "Address", name: "address", widget: "string" }
+          - { label: "Near (one short line)", name: "near", widget: "string", hint: "Example: A few minutes from Purdue's campus" }
+          - { label: "Phone", name: "phone", widget: "string", pattern: ['^[-() +0-9]+$', "Use digits and the characters ( ) - + only"] }
+          - label: "Map search text"
+            name: "mapQuery"
+            widget: "string"
+            hint: "What gets searched on Google Maps. Use + between words. Usually leave this as is."
+          - { label: "Storefront photo", name: "storefrontImage", widget: "image", choose_url: false, required: false }
+          - label: "Opening hours"
+            name: "hours"
+            label_singular: "Day"
+            widget: "list"
+            summary: "{{fields.day}}: {{fields.time}}"
+            fields:
+              - { label: "Day or range", name: "day", widget: "string", hint: "Example: Tue – Thu" }
+              - { label: "Hours (or 'Closed')", name: "time", widget: "string", hint: "Example: 11:00am – 9:00pm" }
+          - label: "Social links"
+            name: "socials"
+            label_singular: "Link"
+            widget: "list"
+            required: false
+            summary: "{{fields.label}}"
+            fields:
+              - label: "Which one"
+                name: "label"
+                widget: "select"
+                options: ["Instagram", "Facebook", "Grubhub", "DoorDash", "Other"]
+              - { label: "Web address", name: "href", widget: "string", hint: "Paste the full link, starting with https://" }
+
+  # ───────────────────────── Reviews ─────────────────────────
+  - name: reviews
+    label: "Reviews"
+    description: "The guest quotes in the 'Word on campus' section."
+    delete: false
+    editor:
+      preview: true
+    files:
+      - name: list
+        label: "Reviews"
+        file: "src/content/data/reviews.json"
+        fields:
+          - label: "Reviews"
+            name: "items"
+            label_singular: "Review"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Quote", name: "quote", widget: "text" }
+              - { label: "Who said it", name: "name", widget: "string", hint: "A first name, or something like 'Purdue student'." }

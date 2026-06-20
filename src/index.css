@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   DAKSHIN design tokens
+   Direction: bold, spice-forward. Dark charred base, turmeric +
+   chili accents, curry-leaf support. NOT the cream+terracotta cliché.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-char: #1c0f0c;      /* charred near-black, warm */
+  --color-ember: #2a1512;     /* slightly lifted dark surface */
+  --color-cream: #f6ecdc;     /* warm off-white text/surface */
+  --color-cream-dim: #d8c6ad; /* muted cream for secondary text */
+  --color-turmeric: #e8a31b;  /* marigold / turmeric accent */
+  --color-chili: #bf3119;     /* chili red — primary CTA (AA: cream text passes) */
+  --color-chili-deep: #9a2614;
+  --color-leaf: #5c7b3e;      /* curry-leaf green support */
+  --color-ink: #20120d;       /* text on light surfaces */
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Fraunces", Georgia, serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-char);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fluid display headline */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+.script {
+  font-family: var(--font-script);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Grain/texture for the dark base — subtle, keeps it from feeling flat */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--color-turmeric);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Motion: scroll reveal (MOTION dial = 4) ──
+   Hidden state is gated behind .js so content is never stuck invisible
+   if JS fails or for crawlers/no-JS. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s var(--ease-out-soft), transform 0.6s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal, .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

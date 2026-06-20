@@ -1,0 +1,17 @@
+{
+  "address": "138 S River Rd, West Lafayette, IN 47906",
+  "near": "A few minutes from Purdue's campus",
+  "phone": "(765) 743-2222",
+  "mapQuery": "DAKSHIN+138+S+River+Rd+West+Lafayette+IN",
+  "storefrontImage": "/images/storefront.jpg",
+  "hours": [
+    { "day": "Monday", "time": "Closed" },
+    { "day": "Tue – Thu", "time": "11:00am – 9:00pm" },
+    { "day": "Fri – Sat", "time": "11:00am – 10:00pm" },
+    { "day": "Sunday", "time": "12:00pm – 9:00pm" }
+  ],
+  "socials": [
+    { "label": "Instagram", "href": "#" },
+    { "label": "Facebook", "href": "#" }
+  ]
+}
